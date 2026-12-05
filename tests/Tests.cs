@@ -1314,12 +1314,16 @@ Loose end when there's no weave
 VAR negativeLiteral = -1
 VAR negativeLiteral2 = not not false
 VAR negativeLiteral3 = !(0)
+VAR negativeTrue = -true
+VAR negativeFalse = -false
 
 {negativeLiteral}
 {negativeLiteral2}
 {negativeLiteral3}
+{negativeTrue}
+{negativeFalse}
 ");
-            Assert.AreEqual("-1\nfalse\ntrue\n", story.ContinueMaximally());
+            Assert.AreEqual("-1\nfalse\ntrue\n-1\n0\n", story.ContinueMaximally());
         }
 
         [Test()]
