@@ -140,6 +140,9 @@ namespace Ink.Parsed
                         return new Number( -((int)innerNumber.value) );
                     } else if( innerNumber.value is float ) {
                         return new Number( -((float)innerNumber.value) );
+                    } else if( innerNumber.value is bool ) {
+                        // Runtime arithmetic treats booleans as integers.
+                        return new Number( (bool)innerNumber.value ? -1 : 0 );
                     }
                 }
 
